@@ -1,0 +1,256 @@
+Node intro
+
+Express js is framework of nodejs
+Mongodb is document based database which means it stored the data in the form of document
+
+Node is run time environment which has all requirements to create a server
+Nodejs is asynchronous 
+Node js is non-blocking input output
+Node js is case sensitive 
+Js engine which use to communicate with browswer and it is developed in c++ language
+As Js cannot create a engine but v8 engine create a server but code is written in cpp
+Ryan Dahl take a cpp code from v8 engine i.e. js engine and wrap inside a js which creates a node js
+
+
+When we use nodejs with express js we create a web servers
+
+create project using npm
+cmd : npm init
+
+npm is a database or library from where we get all the type of packages
+
+nodemon is package which run the js code continously
+
+node modules : 
+ 1.fs module : 1. readFile method
+
+
+
+It is Architectural style that define a set of constraints to be use for creating web services.It is also a way of acessing web services In our simple and flexible way without any processing
+For communication between client side and server side there are set of rules followed by server and client
+Rest Api works on server and Client Architecture . In Rest Api we send data in raw form means in the form of Json
+SSR(Server Side Rendering)
+Always Respect The Http methods 
+
+res.send,res.render to send a respons or to render Anything
+When we use in express we use res.json() it is use to send json data and data is automatically converted into json object to json server.
+
+how to import file
+
+loadhash : It is used to read large no of data
+To Deal with Big we have to lodash  
+TO Install D:\Node\project>npm i loadash
+It is give data in array-json
+
+
+How to make server
+Json.parser :  Convert Json String into object
+Json.stringify : Convert Object to JSon String
+
+Api and EndPoints : The Collection of endpoint or where the endpoint defines is called API (Application Programming Interface)
+Server only knows those things which are already define in Program these are called endpoint
+As we know The Server is to Serve the Client Request so to Give Request to the server first we have to call this server we should know the address of server loacalhost by the address
+npm i express
+
+Rest Api Methods :
+    Get 
+    Post 
+    patch
+    put
+    delete
+
+only one port has one server connection it cannot build Another Port with same name
+When we have to see data we use get method
+When we have to send the data we use post method.It create a new data in collection whenever we use post.
+When we have to update or replace data we use put we replace multple entity at same time
+When we have to update or replace data we use patch  method it will only update one entity at a time
+
+Middleware :  The Place between Where Server Receive Request And Send Response To Route This Place is Called Middleware.
+Middleware is a Function which Always Run Before Route means it Always Run Before All The Routes we Can Create n no of Routes
+
+res,req
+route parameter/Dynamic Route
+
+Add A Data (Post)
+Way of Middleware : 
+    First, server starts and listens (app.listen(...))
+
+    Then, we send a request to a route
+
+    At that point, Express doesn't know which route it is — it just knows a request came
+
+    So express.json() parses the request body
+
+    Then Express checks all defined routes
+
+    If it finds a matching one (e.g. POST /add_data), it runs the handler like data.push(req.body)
+
+    Then, res.send(...) sends a response
+
+    Later, if we send a GET /, there is no body, but middleware still runs
+
+    Middleware sees there’s no body to parse and just moves on
+
+    Then route handler res.json(data) runs and sends the stored data
+
+express.json() : It is basically converts json data into object and we know in object  can access particular data by the key
+app.use(express.json()) : It will convert body into object and save the object in req.body
+
+Update a Data (Put) 
+Delete a Data (del)
+
+As we use res.send and res.json to send response but we cannot use both in same route as it will only execute first so Good Pratice is to use only one either res.send or res.json
+
+template engine :
+    eg jade ,ejs,pug
+
+ejs : embeded javascript template engine
+    npm i ejs 
+
+Tag     	Purpose
+<%= %>	Output escaped content
+<%- %>	Output raw HTML
+<% %>	Execute JavaScript logic
+<%# %>	Comment (not rendered in HTML)
+<%- include() %>	Include another .ejs file
+
+Dynamic ejs url 
+    req.query
+
+Static Files  :
+    Create folder Public
+
+Website is combination Client+Server+Database
+Backend: Server+Database
+Database : eg postgres,mysql,Mongodb
+React-><-Server->-<-Database
+-> Request
+<-Response
+
+A database is an organized collection of data that is stored and accessed electronically. It allows you to store, retrieve, update, and manage data efficiently.
+Database had its own server system to manage and provide acess to the data their store.
+The Server that database have it is seprated from the node js server but both work together to create dynamic and data driven Website
+Database Server is a system or program that manage Database which is used to store and retreive and manage data effectively.
+Database Server Store our apllication data so whenever nodejs server needs data it send request to the database server which then retrive and send the requested data back to the node js server 
+
+Node js is reponsible for the http request from client and return response 
+
+Mongoose :  mongoose is a odm(object data modeling) for mongodb and node js. It manages relationship between data,it provide schema validation
+mongoose is used to translate between objects in code and representation of these objects in mongodb
+
+| Type             | Example            | Best For                         |
+| ---------------- | ------------------ | -------------------------------- |
+| Relational (SQL) | MySQL, PostgreSQL  | Structured data, transactions    |
+| Document (NoSQL) | MongoDB            | Flexible, nested JSON data       |
+| Key-Value        | Redis, DynamoDB    | Caching, fast lookups            |
+| Columnar         | Cassandra          | Analytics, wide tables           |
+| Graph            | Neo4j              | Relationships (social networks)  |
+| Time-Series      | InfluxDB           | Metrics, logs, time-stamped data |
+| Search           | Elasticsearch      | Full-text search, filtering      |
+| Object-Oriented  | db4o, ObjectDB     | Object persistence (Java, etc.)  |
+| NewSQL           | Spanner, Cockroach | SQL + NoSQL scalability          |
+| Multi-Model      | ArangoDB           | Mixed needs (doc + graph + KV)   |
+
+
+Dbms  : it is software system that manages database data is in form of object. there is no relation in data.There is no rules and regulations for managing data 
+Rdbms :  It is also manages data in form of data it has relation between in data.There is rules and regulations
+
+command : 
+    mongosh
+    show dbs (to show databases)
+    use database name (to use database or create a database)
+    db (to check which db we are in)
+    show collection (to show collection)
+    db.createCollection("xyz") (use to create Collections)
+    db.dropDatabase() (use to delete database)
+    db.one.insertOne({-data-}) (use to insert one data)
+    db.one.insertMany([{-data-}]) (use to insert many data)
+    db.one.findOne({}) (use to see one collection data)
+    db.one.find() (it also show collection data 20 data at time)
+    db.one.deleteOne({key:value}) (use to Delete collections)
+    db.one.deleteMany([{}]) (use to delete many collections)
+    db.one.drop() : (used to drop collection)
+    db.one.updateMany({id:1},{$set:{category:'food'}}) (used to update a particular collection)
+    db.one.updateMany({},{$set:{category:'food'}}) (used to update all Collections)
+    db.one.replaceOne({id:1},{-updated-data-}) (used to replace data)
+    typeof db.one.findOne().flavor (use to check the type of field)
+
+    operations commands : 
+    db.one.find({budget:{$eq:400}})
+    db.one.find({budget:{$lt:800}})
+    db.one.find({budget:{$gt:900}})
+    db.one.find({budget:{$ne:900}})
+    db.one.find({budget:{lte:600}})
+    db.one.find({budget:{gte:600}})
+    db.one.find({budget:{$in:[60,80]}})
+    db.one.find({budget:{$nin:[60,80]}})
+    db.one.find({$and:[{genre:'Action'},{year:2020}]})
+    db.one.find({$or:[{genre:'Action'},{year:2010}]})
+    db.one.find({rating:{$exists:true}})
+    db.one.find({rating:{$exists:true,$eq:200}})
+    db.one.find({genre:{$type:'string'}})
+    db.one.find($expr:{$lt:["$spent","$budget"]})
+    db.one.find({rating:{$mod:[3,1]}})                  
+
+    Connecting Database Server using node js
+     for url :  mongodb://127.0.0.1:27017/database_name
+
+
+Schema (Models) : It is a blueprint of our Database which is use to represent a specific collection in mongodb.Once we Define model we can create,read,update,delete documents in mongodb colections 
+mongoose allow us to define schema of our document inside schema we define Structure and datatype of our document within a collection by the help of schema by the help of mongoose we create a schema 
+
+It is a middleware library for a express js which is use to extract body from incoming http request and convert that json data into object by parser and for requesting data it is req.body for further process
+
+Status code : 
+100-199 : Informational Response 
+200-299 : Sucessfull Response 
+300-399 : Redirection Message
+400-499 : Client Error Response
+500-599 : Server Error Resposne
+
+
+When we have routes there are some part of route is similar instead of writing same whole route we can put directly in route
+eg :
+    -Route 1-
+    app.get("/profile/get_data,(req,res)=>{
+        res.send("Welcome Get")
+    })
+
+    app.post("/profile/post_data,(req,res)=>{
+        res.send("Welcome post")
+    })
+
+    app.put("/profile/put_data,(req,res)=>{
+        res.send("Welcome put")
+    })
+
+    app.del("/profile/del_data,(req,res)=>{
+        res.send("Welcome Delete")
+    })
+
+    Here all routes has same route structure : "/profile"
+    instead of write /profile always we put in route itself using express.Router by Creating Seprate Route Folder name routes then add into main file import profile js using middleware app.use("/profile",AddProfile)
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+now we create a new project
+
+npm i validator : from use of this we can apply for validation
+
+mongodb Atlas
+
+.env : npm i dotenv
+
+Cluster :
+     A cluster is a group of servers that work together to store and manage data.
+    Used for high availability, scalability, and redundancy.
+
+config folder : **Definition:**
+    The `config` folder in Node.js MVC is used to store environment-specific settings and reusable configuration logic.
+
+    **Area of Use:**
+    Used in **application setup, database connection, third-party service configs, and environment management**.
+
+
+bcrypt: It is module to secure acess function password or other private data
+npm i bcryptjs
